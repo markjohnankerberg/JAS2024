@@ -117,6 +117,17 @@
     "display_width" : null,
     "default" : "Read a sample"
   }, {
+    "id" : "labels.sale_text",
+    "name" : "sale_text",
+    "label" : "Sale label",
+    "help_text" : "Pill shown automatically on products that are on sale (regular price higher than current price). Use {percent} for the percent off and {amount} for the dollars saved, e.g. “Save {percent}%” or “Save {amount}”. Leave empty to hide the pill.",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text",
+    "display_width" : null,
+    "default" : "Save {percent}%"
+  }, {
     "id" : "labels.dialog_label",
     "name" : "dialog_label",
     "label" : "Detail dialog label",

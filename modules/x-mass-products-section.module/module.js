@@ -310,6 +310,8 @@
             campaign: ds.campaign || '',
             buttonText: ds.buttonText || 'Add to Cart',
             sampleText: ds.sampleText || 'Read a sample',
+            // Empty string hides the sale pill; a missing attribute (older page) falls back to the default.
+            saleText: ds.saleText != null ? ds.saleText.trim() : 'Save {percent}%',
             tabLabels: {
                 books: ds.tabBooks || 'Books & guides',
                 media: ds.tabMedia || 'TV series & DVDs',
@@ -361,11 +363,25 @@
             return (isFinite(item.regular) ? '<s>' + money(item.regular) + '</s> ' : '') + money(item.price);
         }
 
+        // "Save 20%" pill, computed from the sale price; empty when the product isn't discounted.
+        function saleLabel(item) {
+            if (!cfg.saleText || !isFinite(item.regular) || !isFinite(item.price)) return '';
+            var saved = Math.round((item.regular - item.price) * 100) / 100; // avoid float drift like 4.999999
+            var percent = Math.round(saved / item.regular * 100);
+            if (percent < 1) return '';
+            return cfg.saleText
+                .replace(/\{percent\}/g, percent)
+                .replace(/\{amount\}/g, money(saved));
+        }
+
         function labelsMarkup(item) {
-            if (!item.labels.length) return '';
-            return '<p class="product-labels">' + item.labels.map(function (name) {
-                return '<span class="product-label">' + esc(name) + '</span>';
-            }).join(' ') + '</p>';
+            var sale = saleLabel(item);
+            if (!sale && !item.labels.length) return '';
+            return '<p class="product-labels">' +
+                (sale ? '<span class="product-label product-label--sale">' + esc(sale) + '</span> ' : '') +
+                item.labels.map(function (name) {
+                    return '<span class="product-label">' + esc(name) + '</span>';
+                }).join(' ') + '</p>';
         }
 
         function isSaved(id) { return state.saved.indexOf(id) > -1; }

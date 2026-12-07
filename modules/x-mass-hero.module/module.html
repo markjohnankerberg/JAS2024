@@ -19,6 +19,23 @@ and optional quick links along the bottom edge (replaces the separate x-mass-qui
 ] %}
 {% set has_links = ql.enabled %}
 
+{# Editor text sizes (Style → Text sizes). Each becomes a CSS variable on the section; empty = design default.
+   The desktop heading keeps scaling with the screen: the value is its largest size. #}
+{% set ts = s.text_sizes or {} %}
+{% set size_vars = [] %}
+{% if ts.heading_size %}
+  {% set h_min = ts.heading_size if ts.heading_size < 52 else 52 %}
+  {% do size_vars.append("--hero-heading-size: clamp(" ~ h_min ~ "px, 6vw, " ~ ts.heading_size ~ "px)") %}
+{% endif %}
+{% if ts.heading_size_mobile %}{% do size_vars.append("--hero-heading-size-m: " ~ ts.heading_size_mobile ~ "px") %}{% endif %}
+{% if ts.body_size %}{% do size_vars.append("--hero-body-size: " ~ ts.body_size ~ "px") %}{% endif %}
+{% if ts.body_size_mobile %}{% do size_vars.append("--hero-body-size-m: " ~ ts.body_size_mobile ~ "px") %}{% endif %}
+{% if ts.kicker_size %}{% do size_vars.append("--hero-kicker-size: " ~ ts.kicker_size ~ "px") %}{% endif %}
+{% if s.background_image.src %}
+  {% do size_vars.append("--hero-bg-image: url('" ~ s.background_image.src ~ "')") %}
+  {% if s.background_image_mobile.src %}{% do size_vars.append("--hero-bg-image-mobile: url('" ~ s.background_image_mobile.src ~ "')") %}{% endif %}
+{% endif %}
+
 {% require_css %}
 <style>
   .xmas-hero {
@@ -64,7 +81,7 @@ and optional quick links along the bottom edge (replaces the separate x-mass-qui
   .xmas-hero .xmas-hero__kicker {
     margin: 0 0 17px;
     font-family: var(--hero-sans);
-    font-size: 11px;
+    font-size: var(--hero-kicker-size, 11px);
     font-weight: 700;
     line-height: 1.65;
     letter-spacing: .22em;
@@ -78,7 +95,7 @@ and optional quick links along the bottom edge (replaces the separate x-mass-qui
     margin: 0 0 22px;
     font-family: var(--hero-serif);
     font-weight: 400;
-    font-size: clamp(52px, 6vw, 94px);
+    font-size: var(--hero-heading-size, clamp(52px, 6vw, 94px));
     line-height: 1.12;
     letter-spacing: -.035em;
     color: #fff;
@@ -92,7 +109,7 @@ and optional quick links along the bottom edge (replaces the separate x-mass-qui
     margin: 0 0 18px;
     max-width: 460px;
     font-family: var(--hero-sans);
-    font-size: 18px;
+    font-size: var(--hero-body-size, 18px);
     line-height: 1.55;
     color: #fff;
   }
@@ -225,14 +242,14 @@ and optional quick links along the bottom edge (replaces the separate x-mass-qui
     }
     .xmas-hero--has-links .xmas-hero__inner { padding-bottom: 48px; }
 
-    .xmas-hero .xmas-hero__kicker { margin-bottom: 14px; font-size: 11px; letter-spacing: .18em; }
+    .xmas-hero .xmas-hero__kicker { margin-bottom: 14px; font-size: var(--hero-kicker-size, 11px); letter-spacing: .18em; }
     .xmas-hero h1.xmas-hero__heading {
       margin-bottom: 18px;
-      font-size: clamp(40px, 12vw, 54px);
+      font-size: var(--hero-heading-size-m, clamp(40px, 12vw, 54px));
       line-height: 1.08;
       letter-spacing: -.02em;
     }
-    .xmas-hero p.xmas-hero__body { max-width: none; font-size: 16px; line-height: 1.5; }
+    .xmas-hero p.xmas-hero__body { max-width: none; font-size: var(--hero-body-size-m, 16px); line-height: 1.5; }
     .xmas-hero .xmas-hero__actions { flex-direction: column; gap: 10px; margin-top: 24px; }
     .xmas-hero a.xmas-hero__btn { width: 100%; }
     .xmas-hero a.xmas-hero__btn:hover { transform: none; }
@@ -261,7 +278,7 @@ and optional quick links along the bottom edge (replaces the separate x-mass-qui
 {% end_require_css %}
 
 <section class="xmas-hero{% if s.background_image.src %} xmas-hero--has-image{% endif %}{% if has_links %} xmas-hero--has-links{% endif %}" id="hero"
-  {% if s.background_image.src %}style="--hero-bg-image: url('{{ s.background_image.src }}');{% if s.background_image_mobile.src %} --hero-bg-image-mobile: url('{{ s.background_image_mobile.src }}');{% endif %}"{% endif %}>
+  {% if size_vars %}style="{{ size_vars|join('; ') }};"{% endif %}>
   <div class="xmas-hero__inner">
     {% if c.kicker %}<p class="xmas-hero__kicker">{{ c.kicker }}</p>{% endif %}
     <h1 class="xmas-hero__heading">

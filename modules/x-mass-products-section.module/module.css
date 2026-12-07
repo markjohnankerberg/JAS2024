@@ -669,6 +669,8 @@
     line-height: 1.3;
     text-transform: uppercase;
 }
+/* Automatic sale pill ("Save 20%"), from the product's regular vs. current price */
+.atri-catalog .product-label--sale { background: var(--green); }
 
 /* ── Read a sample ── */
 .atri-catalog .sample-badge {

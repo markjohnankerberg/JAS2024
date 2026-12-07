@@ -37,9 +37,24 @@ docs/woocommerce.md).
         /* Contain the panel's bottom margin, so the cream background runs 3rem past the
            card instead of stopping at its edge (the card looked like it spilled out). */
         display: flow-root;
+
+        /* Full-bleed: break out of the HubSpot row/column max-width so the section runs
+           edge to edge across the whole page. */
+        width: 100vw;
+        max-width: 100vw;
+        position: relative;
+        left: 50%;
+        right: 50%;
+        margin-left: -50vw;
+        margin-right: -50vw;
     }
 
-    .atri-give *, .atri-give *::before, .atri-give *::after {
+    /* 100vw includes the scrollbar width; stop that from causing a horizontal scroll. */
+    html, body {
+        overflow-x: clip;
+    }
+
+    .atri-give *,.atri-give *::before, .atri-give *::after {
         box-sizing: border-box;
     }
 

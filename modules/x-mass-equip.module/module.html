@@ -243,7 +243,15 @@ Equip Section — section heading, Follow Me discipleship card with stats, and s
 </style>
 {% end_require_css %}
 
-<section class="xmas-equip" id="equip">
+{% set bg = module.section_style %}
+{% set bg_css = [] %}
+{% if bg.bg_color.color %}
+  {% do bg_css.append("background-color: rgba(" ~ (bg.bg_color.color|convert_rgb) ~ ", " ~ ((bg.bg_color.opacity if bg.bg_color.opacity is not none else 100) / 100) ~ ");") %}
+{% endif %}
+{% if bg.bg_image.src %}
+  {% do bg_css.append(bg.bg_image.css) %}
+{% endif %}
+<section class="xmas-equip" id="equip"{% if bg_css %} style="{{ bg_css|join(' ') }}"{% endif %}>
   <div class="xmas-equip__wrap">
     <div class="xmas-equip__section-head">
       <div>
