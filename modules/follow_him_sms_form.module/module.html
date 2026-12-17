@@ -1,0 +1,71 @@
+{#
+  Follow Him SMS signup. Talks to the ATRI platform, not to HubSpot forms:
+
+    GET  {api}/api/v1/messaging/signups/config   lists open to signups, their consent wording,
+                                                 time zones to offer, Turnstile key
+    POST {api}/api/v1/messaging/signups          sign up; the platform texts them to reply YES
+
+  The consent wording comes from the platform, so the text the person agrees to is
+  exactly the text stored with their signup. Change it in Contacts > Lists there.
+#}
+{% set uid = name|default("follow-him-sms") %}
+<div class="atri-sms"
+     data-api-base="{{ module.platform.api_base|escape_attr }}"
+     data-public-key="{{ module.platform.public_key|escape_attr }}"
+     data-lists="{{ module.platform.list_slugs|escape_attr }}">
+  {% if module.content.heading %}<h2 class="atri-sms__heading">{{ module.content.heading }}</h2>{% endif %}
+  {% if module.content.intro %}<div class="atri-sms__intro">{{ module.content.intro }}</div>{% endif %}
+
+  <p class="atri-sms__loading" data-loading>Loading…</p>
+
+  <form class="atri-sms__form" novalidate hidden data-form>
+    {% if module.content.ask_name %}
+      <div class="atri-sms__row">
+        <div class="atri-sms__field">
+          <label for="{{ uid }}-first">First name</label>
+          <input id="{{ uid }}-first" name="first_name" type="text" autocomplete="given-name" maxlength="120">
+        </div>
+        <div class="atri-sms__field">
+          <label for="{{ uid }}-last">Last name</label>
+          <input id="{{ uid }}-last" name="last_name" type="text" autocomplete="family-name" maxlength="120">
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="atri-sms__field">
+      <label for="{{ uid }}-phone">Mobile number <span aria-hidden="true">*</span></label>
+      <input id="{{ uid }}-phone" name="phone_number" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(555) 555-5555">
+    </div>
+
+    {% if module.content.ask_email %}
+      <div class="atri-sms__field">
+        <label for="{{ uid }}-email">Email</label>
+        <input id="{{ uid }}-email" name="email" type="email" autocomplete="email" maxlength="254">
+      </div>
+    {% endif %}
+
+    {% if module.content.ask_time_zone %}
+      <div class="atri-sms__field">
+        <label for="{{ uid }}-tz">Time zone</label>
+        <select id="{{ uid }}-tz" name="time_zone" data-time-zone></select>
+        <p class="atri-sms__hint">So we only text you at a sensible hour.</p>
+      </div>
+    {% endif %}
+
+    {# One checkbox per list, each with its own consent wording, filled in by module.js. #}
+    <fieldset class="atri-sms__lists" data-lists-box>
+      <legend class="atri-sms__legend" data-lists-legend hidden>Send me texts about</legend>
+    </fieldset>
+
+    <div class="atri-sms__captcha" data-captcha></div>
+
+    <button type="submit" class="atri-sms__submit" data-submit disabled>{{ module.content.button_label|default("Sign up") }}</button>
+  </form>
+
+  <p class="atri-sms__error" role="alert" hidden data-error></p>
+
+  <div class="atri-sms__thanks" role="status" tabindex="-1" hidden data-thanks>
+    {{ module.content.thank_you }}
+  </div>
+</div>
+{{ require_js("https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit", { position: "footer", defer: true }) }}

@@ -1,0 +1,143 @@
+[
+  {
+    "id": "platform",
+    "name": "platform",
+    "label": "ATRI platform",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "platform.api_base",
+        "name": "api_base",
+        "label": "Platform URL",
+        "help_text": "Where the ATRI platform runs, with no trailing slash.",
+        "required": true,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "https://admin.atriresearch.org"
+      },
+      {
+        "id": "platform.public_key",
+        "name": "public_key",
+        "label": "Public key",
+        "help_text": "A public key (pk_...) from the platform admin: Accounts > Public keys. Its allowed origins must include this site. Never put an API key here.",
+        "required": true,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": ""
+      },
+      {
+        "id": "platform.list_slugs",
+        "name": "list_slugs",
+        "label": "Lists",
+        "help_text": "The slug of each contact list this form signs people up for, separated by commas, e.g. follow-him. Each must be open to the signup form (Contacts > Lists). With more than one, people choose which.",
+        "required": true,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "follow-him"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  },
+  {
+    "id": "content",
+    "name": "content",
+    "label": "Content",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "content.heading",
+        "name": "heading",
+        "label": "Heading",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Follow Him by text"
+      },
+      {
+        "id": "content.intro",
+        "name": "intro",
+        "label": "Intro",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "display_width": null,
+        "default": "<p>Get a short text to encourage you as you follow Jesus.</p>"
+      },
+      {
+        "id": "content.ask_name",
+        "name": "ask_name",
+        "label": "Ask for first and last name",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "toggle",
+        "display_width": null,
+        "default": true
+      },
+      {
+        "id": "content.ask_email",
+        "name": "ask_email",
+        "label": "Ask for email",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "toggle",
+        "display_width": null,
+        "default": true
+      },
+      {
+        "id": "content.ask_time_zone",
+        "name": "ask_time_zone",
+        "label": "Ask for time zone",
+        "help_text": "Shows a time zone list, pre-set from their browser. When off, the browser's time zone is still sent, so texts respect their quiet hours.",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "display": "toggle",
+        "display_width": null,
+        "default": true
+      },
+      {
+        "id": "content.button_label",
+        "name": "button_label",
+        "label": "Button label",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "display_width": null,
+        "default": "Sign up"
+      },
+      {
+        "id": "content.thank_you",
+        "name": "thank_you",
+        "label": "After signing up",
+        "help_text": "Shown once the form is sent. They are not on the list until they reply YES to the text we send.",
+        "required": false,
+        "locked": false,
+        "type": "richtext",
+        "display_width": null,
+        "default": "<p><strong>Almost done!</strong> We just sent you a text. Reply <strong>YES</strong> to confirm.</p>"
+      }
+    ],
+    "tab": "CONTENT",
+    "expanded": false,
+    "group_occurrence_meta": null,
+    "type": "group",
+    "display_width": null
+  }
+]

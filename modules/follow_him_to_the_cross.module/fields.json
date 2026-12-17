@@ -1,0 +1,95 @@
+[
+  {
+    "name": "hero",
+    "label": "Hero",
+    "type": "group",
+    "tab": "CONTENT",
+    "expanded": true,
+    "children": [
+      {
+        "name": "eyebrow",
+        "label": "Eyebrow",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "default": "March 20–28, 2027"
+      },
+      {
+        "name": "heading_line_1",
+        "label": "Heading (first line)",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "default": "Follow Him"
+      },
+      {
+        "name": "heading_line_2",
+        "label": "Heading (second line, italic)",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "default": "to the Cross."
+      },
+      {
+        "name": "copy",
+        "label": "Intro copy",
+        "required": false,
+        "locked": false,
+        "allow_new_line": true,
+        "type": "text",
+        "default": "Walk through the final days of Jesus' earthly ministry. Explore the Scripture, history and significance behind each moment."
+      },
+      {
+        "name": "button_text",
+        "label": "Button text",
+        "required": false,
+        "locked": false,
+        "allow_new_line": false,
+        "type": "text",
+        "default": "Begin the journey"
+      }
+    ]
+  },
+  {
+    "name": "preview",
+    "label": "Live clock & review tools",
+    "type": "group",
+    "tab": "CONTENT",
+    "expanded": false,
+    "children": [
+      {
+        "name": "clock_mode",
+        "label": "Clock",
+        "type": "choice",
+        "display": "select",
+        "required": true,
+        "locked": false,
+        "help_text": "Preview pins the page to March 22, 2027, 8:30 AM so the live highlighting can be reviewed early. Real time follows the visitor's clock; use it for launch. Adding ?clock=actual or ?clock=preview to the URL overrides this.",
+        "choices": [
+          [
+            "preview",
+            "Preview (fixed date for review)"
+          ],
+          [
+            "actual",
+            "Real time"
+          ]
+        ],
+        "default": "preview"
+      },
+      {
+        "name": "show_review_strip",
+        "label": "Show review strip",
+        "type": "boolean",
+        "display": "checkbox",
+        "required": false,
+        "locked": false,
+        "help_text": "The slate bar above the header with \"Test live clock\" and the link to compare campaign colors. Turn off for launch.",
+        "default": true
+      }
+    ]
+  }
+]
