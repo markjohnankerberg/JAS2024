@@ -54,8 +54,19 @@
     ]
   },
   {
+    "name": "show_logo",
+    "label": "Show ATRI logo in the timeline bar",
+    "type": "boolean",
+    "display": "checkbox",
+    "required": false,
+    "locked": false,
+    "help_text": "The site's main nav already shows the logo, so this is off by default. Turn it on when the module is used without the site header.",
+    "default": false,
+    "tab": "CONTENT"
+  },
+  {
     "name": "preview",
-    "label": "Live clock & review tools",
+    "label": "Live clock",
     "type": "group",
     "tab": "CONTENT",
     "expanded": false,
@@ -79,16 +90,6 @@
           ]
         ],
         "default": "preview"
-      },
-      {
-        "name": "show_review_strip",
-        "label": "Show review strip",
-        "type": "boolean",
-        "display": "checkbox",
-        "required": false,
-        "locked": false,
-        "help_text": "The slate bar above the header with \"Test live clock\" and the link to compare campaign colors. Turn off for launch.",
-        "default": true
       }
     ]
   }

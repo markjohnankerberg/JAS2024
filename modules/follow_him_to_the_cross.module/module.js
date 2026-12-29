@@ -5,6 +5,10 @@
 const root = document.getElementById("fhtc");
 if (!root) return;
 const PALM_SRC = root.dataset.palmSrc || "";
+// Solid, compact site nav over this page, the same way the "Header background color"
+// module does it; HeaderV2 re-measures --jas-header-h on resize.
+const siteHeader = document.getElementById("jas-header");
+if (siteHeader) { siteHeader.classList.add("sticky-small"); window.dispatchEvent(new Event("resize")); }
 const EVENTS = [
   {
     "id": "event-1",

@@ -31,4 +31,5 @@ hs fetch JAS2024 .      # pull the portal's current theme
 
 - New templates need the annotation comment at the top (`templateType`, `label`, `isAvailableForNewContent`, `screenshotPath`) or they won't appear in the page editor.
 - Module folders ending in `v1-backup`, `DEV`, or a person's name (e.g. `button Mark`, `search_input mark-d`) are experiments/working copies, not production. Current header is `HeaderV2` (via `partials/header-v2.html`).
+- Don't use `header` / `footer` as class names inside modules: the theme fixes every `header.header` to the top of the viewport (`css/components/_header.css`) and styles `.footer` globally (`css/components/_footer.css`).
 - `docs/TODO.md` holds the current prioritized website work orders (Christmas campaign, homepage, Audio Bible, checkout).

@@ -15,13 +15,10 @@
 {% end_require_css %}
 <div id="fhtc" class="fhtc" data-palette="slate"
      data-clock="{{ module.preview.clock_mode|escape_attr }}"
-     data-palm-src="{{ get_asset_url('../../images/follow-him/palm.webp')|escape_attr }}">
+     data-palm-src="{{ get_asset_url('../../images/follow-him/palm.jpg')|escape_attr }}">
 <a href="#experience" class="skip">Skip to Holy Week timeline</a>
-{% if module.preview.show_review_strip %}
-<div class="review-strip"><div class="review-inner"><span>Journal design · Slate</span><div class="review-actions"><button class="btn-custom" type="button" id="clockTop">Test live clock</button><a href="https://follow-him-to-the-cross-2027.atri-9305.chatgpt.site/live-timeline.html" target="_blank" rel="noopener noreferrer">Compare campaign colors online</a></div></div></div>
-{% endif %}
-<header class="header"><div class="container header-wrap">
-  <a class="brand" href="#top" aria-label="ATRI Holy Week home"><span class="brand-name">ATRI</span><span class="brand-full">Ankerberg Theological<br>Research Institute</span></a>
+<header class="fh-header"><div class="container header-wrap">
+  {% if module.show_logo %}<a class="brand" href="#top" aria-label="ATRI Holy Week home"><span class="brand-name">ATRI</span><span class="brand-full">Ankerberg Theological<br>Research Institute</span></a>{% endif %}
   <nav aria-label="Main navigation"><a href="#experience" class="nav-active">The timeline</a><button type="button" class="btn-custom nav-text" data-about>About the experience</button></nav>
 </div></header>
 <main id="top">
@@ -34,7 +31,7 @@
       <a href="#experience" class="filled-button">{{ module.hero.button_text }}</a>
     </div>
     <figure class="hero-figure">
-      <img src="{{ get_asset_url('../../images/follow-him/hero.webp') }}" alt="Artistic reconstruction of travelers walking an ancient limestone road toward Jerusalem through an olive grove">
+      <img src="{{ get_asset_url('../../images/follow-him/hero.jpg') }}" alt="Artistic reconstruction of travelers walking an ancient limestone road toward Jerusalem through an olive grove">
       <figcaption>Artistic reconstruction of first-century Judea</figcaption>
     </figure>
   </div>
@@ -66,7 +63,7 @@
   </div>
 </section>
 </main>
-<footer class="footer"><div class="container footer-wrap"><div><span class="footer-brand">ATRI</span><p>Home of The John Ankerberg Show</p></div><div><button class="btn-custom" type="button" data-about>About this timeline</button><p>Historical imagery is an artistic reconstruction.</p></div></div></footer>
+<footer class="fh-footer"><div class="container footer-wrap"><div><span class="footer-brand">ATRI</span><p>Home of The John Ankerberg Show</p></div><div><button class="btn-custom" type="button" data-about>About this timeline</button><p>Historical imagery is an artistic reconstruction.</p></div></div></footer>
 <dialog id="aboutDialog" aria-labelledby="aboutHeading"><div class="dialog-inner"><button class="btn-custom close-dialog" type="button" aria-label="Close" data-close>×</button><span class="eyebrow">About the experience</span><h2 id="aboutHeading">History, Scripture &amp; context</h2><p>Follow Him to the Cross invites you to experience the events of Holy Week in chronological order, with messages delivered throughout the week.</p><h3>How were the times chosen?</h3><p>Scripture does not always record the exact hour. The schedule draws on the Gospel accounts and scholarly commentaries to offer reasoned approximations. Different scholarly interpretations are available in the event research.</p><h3>How to use this experience</h3><p>Choose a day, read each message, then expand any moment to explore the Scripture, historical setting and scholarly commentary. Each event can be linked to directly.</p><h3>About this mockup</h3><p>All 77 scheduled messages and eight original daily devotionals are included. The opening Saturday devotional has not yet been supplied. The highlight follows the scheduled SMS times in your device’s timezone or the simulated clock; production will need to use the same timezone logic as the SMS system. Research notes are draft material for review.</p><button type="button" data-close class="btn-custom filled-button">Back to the timeline</button></div></dialog>
 <dialog id="clockDialog" aria-labelledby="clockHeading"><div class="dialog-inner"><button class="btn-custom close-dialog" type="button" aria-label="Close" data-clock-close>×</button><span class="eyebrow">Interactive event preview</span><h2 id="clockHeading">Test the live experience</h2><p>Change the date and time or step through scheduled messages to see the highlighted card move.</p><div class="clock-fields"><label for="previewDay">Day<select id="previewDay"></select></label><label for="previewTime">Time (local)<input id="previewTime" type="time" step="1"></label></div><button id="applyPreview" class="btn-custom filled-button" type="button">Set preview time</button><div class="clock-buttons"><button id="previousMoment" class="btn-custom outline-button" type="button">Previous message</button><button id="nextMoment" class="btn-custom outline-button" type="button">Next message</button></div><button id="playPreview" class="btn-custom outline-button" type="button">Play timeline preview</button><p class="clock-note">The preview advances to the next scheduled message every four seconds. Actual time mode uses the device's local clock, not confirmed SMS delivery.</p><button id="actualTime" class="btn-custom copy-link" type="button">Switch to actual time</button></div></dialog>
 <button type="button" class="btn-custom stop-preview filled-button" id="stopPlaying" hidden>Pause preview</button>
